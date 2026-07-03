@@ -1,0 +1,107 @@
+/* ===== Services page — custom sections ===== */
+
+/* ---------- HERO ---------- */
+.svc-hero{position:relative;z-index:2;padding:150px 120px 80px;min-height:540px;overflow:hidden}
+.svc-hero .orb{
+  position:absolute;right:80px;top:-120px;width:600px;height:600px;border-radius:50%;
+  background:
+    radial-gradient(circle at 38% 30%, rgba(120,150,210,.55) 0%, rgba(45,68,120,.5) 22%, rgba(20,32,66,.9) 48%, #0a1124 68%, #05070f 86%);
+  box-shadow:inset -50px -40px 150px rgba(0,0,0,.85), inset 60px 50px 120px rgba(70,110,200,.12), 0 0 160px rgba(40,70,150,.22);
+  pointer-events:none;z-index:0;
+}
+.svc-hero .inner{position:relative;z-index:2;max-width:680px;padding-top:30px}
+.svc-hero h1{
+  margin:0;font-family:"Mona Sans";font-stretch:125%;font-weight:700;
+  font-size:60px;line-height:1.04;color:#fff;letter-spacing:-.01em;
+}
+.svc-hero h1 .grad{
+  background:linear-gradient(90deg,var(--gold) 0%,var(--violet) 48%,var(--blue) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(138,56,245,.3));
+}
+.svc-hero .sub{
+  margin:26px 0 0;max-width:520px;
+  font-family:"Quicksand";font-weight:500;font-size:18px;line-height:1.5;color:rgba(255,255,255,.78);
+}
+
+/* ---------- STRATEGIC SOLUTIONS (hover-reveal rows) ---------- */
+.sol{position:relative;z-index:2;padding:30px 120px 70px}
+.sol h2{
+  margin:0 0 24px;font-family:"Mona Sans";font-stretch:125%;font-weight:700;
+  font-size:55px;line-height:1.06;color:#fff;
+}
+.sol-row{
+  position:relative;display:grid;grid-template-columns:340px 1fr 360px;
+  align-items:center;gap:36px;
+  border-top:1px solid rgba(255,255,255,.16);
+  padding:26px 0;min-height:172px;
+  transition:background .4s var(--easing);
+}
+.sol-row:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.sol-row .num{
+  font:700 158px/.82 "Mona Sans",sans-serif;font-stretch:125%;
+  color:transparent;-webkit-text-stroke:1.3px rgba(255,255,255,.55);
+  letter-spacing:-.04em;pointer-events:none;
+  transition:-webkit-text-stroke-color .45s var(--easing),color .45s var(--easing),transform .45s var(--easing);
+}
+.sol-row .label{
+  font:500 28px "Mona Sans",sans-serif;font-stretch:125%;color:var(--gold);
+  letter-spacing:.01em;transition:filter .35s var(--easing),transform .45s var(--easing);
+}
+.sol-row .sol-photo{
+  justify-self:end;width:340px;height:148px;border-radius:14px;overflow:hidden;
+  background:#111;isolation:isolate;position:relative;
+  opacity:.45;filter:grayscale(.6) brightness(.62);transform:scale(.96);
+  transition:opacity .5s var(--easing),filter .5s var(--easing),transform .5s var(--easing),box-shadow .5s var(--easing);
+}
+.sol-row .sol-photo img{width:100%;height:100%;object-fit:cover}
+.sol-row .sol-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.35),transparent 60%)}
+.sol-row:hover{background:linear-gradient(90deg,rgba(236,191,78,.05),transparent 70%)}
+.sol-row:hover .num{
+  -webkit-text-stroke-color:var(--gold);color:rgba(236,191,78,.1);
+  transform:translateX(6px);
+}
+.sol-row:hover .label{filter:drop-shadow(0 0 24px rgba(236,191,78,.55));transform:translateX(6px)}
+.sol-row:hover .sol-photo{
+  opacity:1;filter:none;transform:scale(1);
+  box-shadow:0 0 55px rgba(236,191,78,.28),inset 0 0 0 1px rgba(236,191,78,.4);
+}
+
+/* ---------- SIGNATURE PROJECTS ribbon (slimmer + centered) ---------- */
+.svc-page .pcard .ribbon{width:200px;height:115px}
+.svc-page .pcard .ribbon span{
+  left:77px;top:44px;
+  transform:translate(-50%,-50%) rotate(-30deg);transform-origin:center;
+  text-align:center;font:500 20px "Mona Sans",sans-serif;font-stretch:125%;
+}
+
+/* ---------- GROWTH FRAMEWORK ---------- */
+.fw{position:relative;z-index:2;padding:40px 120px 90px}
+.fw h2{margin:0 0 22px;font-family:"Mona Sans";font-stretch:125%;font-weight:700;font-size:55px;line-height:1.06;color:#fff}
+.fw .intro{
+  font-family:"Quicksand";font-weight:500;font-size:18px;line-height:1.5;color:rgba(255,255,255,.82);
+  max-width:640px;margin:0 0 54px;
+}
+.fw .intro b{color:var(--gold);font-weight:600}
+.fw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;align-items:end}
+.fw-step{text-align:center}
+.fw-sphere{
+  width:230px;height:285px;margin:0 auto;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.fw-sphere img{
+  width:225px;height:auto;
+  filter:drop-shadow(0 0 40px rgba(160,91,242,.5)) drop-shadow(0 0 80px rgba(236,191,78,.2)) brightness(1.08);
+  animation:floaty 6s var(--easing) infinite alternate;
+}
+.fw-step:nth-child(2) .fw-sphere img{animation-delay:-1.5s}
+.fw-step:nth-child(3) .fw-sphere img{animation-delay:-3s}
+.fw-step:nth-child(4) .fw-sphere img{animation-delay:-4.5s}
+.fw-step h4{
+  margin:26px 0 14px;font:700 28px "Mona Sans",sans-serif;font-stretch:125%;
+  color:var(--gold);letter-spacing:.02em;
+}
+.fw-step p{
+  margin:0 auto;max-width:230px;
+  font:500 15px/1.5 "Quicksand",sans-serif;color:rgba(255,255,255,.78);
+}

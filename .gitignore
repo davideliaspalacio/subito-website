@@ -1,0 +1,12 @@
+/node_modules
+/.next
+/out
+*.log
+.DS_Store
+
+# Figma cache tooling — never commit the token or the heavy raw JSON
+figma/.token
+figma/cache/
+
+# Pristine image originals kept for deterministic re-optimization
+.image-originals/

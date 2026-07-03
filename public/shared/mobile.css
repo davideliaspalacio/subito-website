@@ -1,0 +1,33 @@
+/* =========================================================================
+   SÚBITO — Mobile / responsive overrides   (ANDAMIAJE — aún vacío)
+   -------------------------------------------------------------------------
+   Se carga al final en layout.jsx, así que gana en la cascada.
+   Hoy no contiene reglas: no altera el desktop. Se irá llenando con el
+   diseño mobile de Figma, empezando por blog y services.
+
+   Convención de breakpoints (mobile-first overrides):
+     ≤ 480px   → phone
+     ≤ 767px   → phone / phablet
+     768–1023  → tablet
+     ≥ 1024    → desktop (lienzo 1440 escalado actual)
+
+   IMPORTANTE (ver MOBILE.md): para que el mobile deje de ser "un desktop
+   encogido" hay que, además de estas reglas:
+     1) cambiar el viewport a width=device-width, y
+     2) desactivar el escalado JS (fit()) por debajo del breakpoint desktop.
+   Eso se hará junto con las reglas reales; por eso este archivo va vacío por ahora.
+   ========================================================================= */
+
+@media (max-width: 767px) {
+  /* --- Global (nav mobile, tipografías fluidas, etc.) --- */
+
+  /* --- Blog (prioridad 1) --- */
+
+  /* --- Services (prioridad 2) --- */
+
+  /* --- Home / About / Portfolio / Contact / Individual-blog / Privacy / Terms --- */
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* --- Tablet --- */
+}
