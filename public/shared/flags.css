@@ -1,0 +1,5 @@
+/* Home-only preview (NEXT_PUBLIC_ONLY_HOME=true adds .only-home to <body>).
+   The route guards already 404 every non-home page; these rules hide the links
+   that point to them so the preview has no dead ends. */
+body.only-home .nav .menu { display: none; }
+body.only-home .footer .nav-links { display: none; }

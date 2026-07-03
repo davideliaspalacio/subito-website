@@ -1,3 +1,5 @@
+import { ONLY_HOME } from '@/lib/flags';
+
 export const metadata = {
   title: 'SÚBITO — Creativity that performs.',
   description: "We build brands that don't just look good, they grow.",
@@ -30,8 +32,9 @@ export default function RootLayout({ children }) {
         {/* Mobile/responsive overrides — loaded last so it wins the cascade.
             Currently empty (see public/shared/mobile.css); filled from the mobile Figma. */}
         <link rel="stylesheet" href="/shared/mobile.css" />
+        <link rel="stylesheet" href="/shared/flags.css" />
       </head>
-      <body>{children}</body>
+      <body className={ONLY_HOME ? 'only-home' : undefined}>{children}</body>
     </html>
   );
 }

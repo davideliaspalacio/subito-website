@@ -18,6 +18,26 @@ npm run build
 npm start
 ```
 
+## Preview home-only (para el cliente)
+
+Flag por variable de entorno booleana (`NEXT_PUBLIC_ONLY_HOME`). Cuando es
+`true`, en producción **solo se muestra la página principal** (`/`): las demás
+rutas devuelven 404 y sus enlaces (menú del nav y links del footer) se ocultan.
+
+```bash
+# preview home-only
+NEXT_PUBLIC_ONLY_HOME=true npm run build && npm start
+```
+
+En Vercel/hosting: agregar la variable `NEXT_PUBLIC_ONLY_HOME=true` en el entorno
+de producción. Se hornea en el build, así que hay que redeployar tras cambiarla.
+Para mostrar todas las vistas otra vez, ponerla en `false` (o quitarla) y redeployar.
+Lógica en `src/lib/flags.js`. Ver `.env.example`.
+
+> Deploy: la app está en la raíz del repo, así que Vercel la detecta sin
+> configurar Root Directory. Solo agrega la variable de entorno si quieres el
+> preview home-only.
+
 ## Rutas (una por vista original)
 
 | Ruta               | Vista original                     |
